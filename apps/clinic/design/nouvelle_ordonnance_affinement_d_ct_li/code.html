@@ -1,0 +1,379 @@
+<!DOCTYPE html><html class="light" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Créateur d'ordonnance - DÔCTÔLI</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for preview area */
+        .preview-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .preview-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .preview-scroll::-webkit-scrollbar-thumb {
+            background-color: #dce2f7; /* surface-variant */
+            border-radius: 10px;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#454748",
+                      "on-primary-fixed": "#001551",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f1f3ff",
+                      "on-secondary-container": "#626566",
+                      "inverse-primary": "#b6c4ff",
+                      "primary": "#0041c8",
+                      "primary-container": "#0055ff",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "surface": "#f9f9ff",
+                      "error-container": "#ffdad6",
+                      "secondary": "#5c5f60",
+                      "secondary-container": "#e1e3e4",
+                      "on-tertiary-fixed": "#3b0900",
+                      "on-primary-container": "#e3e6ff",
+                      "tertiary-fixed": "#ffdbd1",
+                      "surface-container-high": "#e1e8fd",
+                      "outline-variant": "#c3c5d9",
+                      "on-surface": "#141b2b",
+                      "inverse-on-surface": "#edf0ff",
+                      "surface-tint": "#004dea",
+                      "inverse-surface": "#293040",
+                      "tertiary": "#972500",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#e1e3e4",
+                      "surface-variant": "#dce2f7",
+                      "surface-dim": "#d3daef",
+                      "on-error-container": "#93000a",
+                      "background": "#f9f9ff",
+                      "on-tertiary-fixed-variant": "#872100",
+                      "outline": "#737688",
+                      "on-background": "#141b2b",
+                      "surface-container-highest": "#dce2f7",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dce1ff",
+                      "surface-container": "#e9edff",
+                      "on-secondary-fixed": "#191c1d",
+                      "on-primary-fixed-variant": "#0039b3",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#f9f9ff",
+                      "tertiary-container": "#c13301",
+                      "tertiary-fixed-dim": "#ffb5a0",
+                      "secondary-fixed-dim": "#c5c7c8",
+                      "on-tertiary-container": "#ffe1d9",
+                      "on-surface-variant": "#434656",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "container-margin": "24px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "stack-xs": "4px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter", "sans-serif"],
+                      "display-lg": ["Inter", "sans-serif"],
+                      "title-md": ["Inter", "sans-serif"],
+                      "body-md": ["Inter", "sans-serif"],
+                      "headline-lg": ["Inter", "sans-serif"],
+                      "headline-md": ["Inter", "sans-serif"],
+                      "body-sm": ["Inter", "sans-serif"],
+                      "label-xs": ["Inter", "sans-serif"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                      "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                      "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                      "label-xs": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen overflow-x-hidden">
+<!-- Shared Component: SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant flex flex-col gap-stack-md p-gutter z-50">
+<!-- Brand Header -->
+<div class="flex items-center gap-stack-sm mb-stack-lg px-unit pt-unit">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined icon-fill text-[20px]" data-icon="local_hospital">local_hospital</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DÔCTÔLI</h1>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Clinic Console</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-stack-xs flex-1">
+<a class="flex items-center gap-stack-md px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-md text-label-md">Consultations</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Patients</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-stack-md px-stack-sm py-stack-sm rounded-lg bg-primary-container text-on-primary-container font-bold scale-98 active:opacity-80 transition-all duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined icon-fill" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Ordonnances</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="local_pharmacy">local_pharmacy</span>
+<span class="font-label-md text-label-md">Pharmacie</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</div>
+<!-- Bottom User Info -->
+<div class="mt-auto border-t border-outline-variant pt-stack-md">
+<div class="flex items-center gap-stack-sm px-unit">
+<img alt="Photo de profil du Docteur" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a doctor with a stethoscope around their neck, well-lit in a modern clinic environment, minimal background, high quality, soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBddi5qtG4vF2JErA-fef12pl3uWZIxk8HgiSm7moWhmXjpBb1_CCaPHESNrrM7b-OVE-jpLljP5KKrWoE-iJ3rAgcfcmNUUG8ldh70QjRHCXfXTSrmZjwGEx9xzckmkXBDLZFoG5yOjHKDwh-8ieDFqH9U0lsxsnLveoTdX-EflK9x_nDPUltIG4dM9cEOCrJ3viA1h0sRlOQwCimRUAKE3qfVu3flIygt5hIQIEetHqpbMz4qnmXu">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dr. A. Dupont</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Médecin Généraliste</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Shared Component: TopNavBar -->
+<header class="ml-[240px] docked full-width top-0 sticky z-40 bg-surface border-b border-outline-variant h-16 px-container-margin flex justify-between items-center">
+<!-- Search Bar (on_left as per JSON) -->
+<div class="flex items-center bg-surface-container rounded-full px-stack-md py-2 w-96 border border-transparent focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant outline-none" placeholder="Rechercher patient, médicament..." type="text">
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-stack-md">
+<!-- Trailing Icon Actions -->
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-unit"></div>
+<!-- Trailing Secondary Action (Not visually specified in original JSON as a button, but implies an action area. Let's omit literal string as it clutters, sticking to primary) -->
+<!-- Trailing Primary Action -->
+<button class="bg-primary text-on-primary font-label-md text-label-md px-stack-md py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors flex items-center gap-stack-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                Nouvelle Consultation
+            </button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] p-container-margin min-h-[calc(100vh-64px)] flex flex-col lg:flex-row gap-container-margin items-stretch">
+<!-- Left Panel: Prescription Form -->
+<section class="flex-1 flex flex-col gap-stack-md min-w-[400px]">
+<!-- Patient Context Header -->
+<div class="bg-surface rounded-xl border border-outline-variant p-stack-md flex justify-between items-center">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-title-md font-bold">
+                        MR
+                    </div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Marc Rousseau</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">42 ans • Dossier #8472-A</p>
+</div>
+</div>
+<span class="bg-surface-container-high text-on-surface px-stack-sm py-unit rounded-full font-label-xs text-label-xs flex items-center gap-unit">
+<span class="material-symbols-outlined text-[14px]" data-icon="info">info</span>
+                    Allergie: Pénicilline
+                </span>
+</div>
+<!-- Medicine Addition Form -->
+<div class="bg-surface rounded-xl border border-outline-variant p-container-margin flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-lg border-b border-outline-variant pb-stack-sm">Ajouter un médicament</h3>
+<div class="flex flex-col gap-stack-md mb-stack-lg">
+<!-- Medication Search -->
+<div class="relative">
+<label class="font-label-md text-label-md text-on-surface-variant mb-unit block">Nom du médicament (DCI ou Spécialité)</label>
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface-container-lowest px-stack-sm py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="medication">medication</span>
+<input class="bg-transparent border-none w-full outline-none text-body-md placeholder:text-outline" placeholder="Ex: Paracétamol 1000mg..." type="text" value="Amoxicilline 500mg">
+</div>
+</div>
+<!-- Dosage & Details Grid -->
+<div class="grid grid-cols-3 gap-stack-md">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-unit block">Posologie</label>
+<input class="w-full border border-outline-variant rounded-lg bg-surface-container-lowest px-stack-sm py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md" placeholder="Ex: 1 gélule" type="text" value="1 comprimé">
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-unit block">Fréquence</label>
+<select class="w-full border border-outline-variant rounded-lg bg-surface-container-lowest px-stack-sm py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md appearance-none">
+<option>Matin, Midi, Soir</option>
+<option selected="">Matin et Soir</option>
+<option>Le Soir</option>
+<option>Si douleur</option>
+</select>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-unit block">Durée (Jours)</label>
+<input class="w-full border border-outline-variant rounded-lg bg-surface-container-lowest px-stack-sm py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md" placeholder="Ex: 7" type="number" value="6">
+</div>
+</div>
+<!-- Instructions -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-unit block">Instructions spécifiques (Optionnel)</label>
+<textarea class="w-full border border-outline-variant rounded-lg bg-surface-container-lowest px-stack-sm py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md resize-none" placeholder="Ex: À prendre au milieu des repas..." rows="2">À prendre au cours du repas.</textarea>
+</div>
+<!-- Add Action -->
+<button class="mt-stack-sm bg-surface-container-high text-primary hover:bg-surface-variant border border-transparent font-title-md text-title-md py-2 rounded-lg flex items-center justify-center gap-stack-sm transition-colors w-full">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                        Ajouter à l'ordonnance
+                    </button>
+</div>
+<!-- Added Medications List -->
+<div class="flex-1 flex flex-col">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-stack-sm uppercase tracking-wider">Médicaments Prescrits (2)</h4>
+<div class="flex flex-col gap-stack-sm overflow-y-auto pr-stack-xs preview-scroll flex-1">
+<!-- Med Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex justify-between items-start group hover:border-primary transition-colors">
+<div class="flex items-start gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary mt-1">
+<span class="material-symbols-outlined" data-icon="pill">pill</span>
+</div>
+<div>
+<h5 class="font-title-md text-title-md text-on-surface">Amoxicilline 500mg</h5>
+<p class="font-body-md text-body-md text-secondary mt-unit">1 comprimé, Matin et Soir pendant 6 jours</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mt-unit">À prendre au cours du repas.</p>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-unit opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Med Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex justify-between items-start group hover:border-primary transition-colors">
+<div class="flex items-start gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary mt-1">
+<span class="material-symbols-outlined" data-icon="vaccines">vaccines</span>
+</div>
+<div>
+<h5 class="font-title-md text-title-md text-on-surface">Paracétamol 1000mg</h5>
+<p class="font-body-md text-body-md text-secondary mt-unit">1 comprimé, Si douleur (max 3/jour)</p>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-unit opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Live Preview -->
+<section class="flex-1 flex justify-center items-start pt-stack-lg bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden relative">
+<!-- Abstract background graphic to make it look less stark -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#c3c5d9 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- The Paper Document -->
+<div class="bg-surface-container-lowest w-[420px] min-h-[600px] shadow-lg border border-outline-variant rounded-DEFAULT flex flex-col relative z-10 my-stack-lg mx-auto"><div class="absolute inset-0 pointer-events-none opacity-[0.03] overflow-hidden rounded-DEFAULT">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 text-[80px] font-bold text-on-surface whitespace-nowrap select-none">DÔCTÔLI DÔCTÔLI DÔCTÔLI</div>
+</div>
+<!-- Document Header -->
+<div class="p-container-margin border-b border-outline-variant flex justify-between items-start"><div class="flex flex-col gap-unit">
+<span class="font-headline-md text-headline-md text-primary font-bold tracking-wider">CABINET MÉDICAL DÔCTÔLI</span>
+<div class="h-px bg-primary/20 w-1/2 my-unit"></div>
+<span class="font-title-md text-title-md text-on-surface">Dr. Antoine Dupont</span>
+<span class="font-label-xs text-label-xs text-outline">Médecine Générale • RPPS 10002948572</span>
+<span class="font-label-xs text-label-xs text-outline">123 Avenue de la Santé, 75001 Paris</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-sm text-body-sm text-secondary">Paris, le 24 Octobre 2023</span>
+</div></div>
+<!-- Patient Info -->
+<div class="px-container-margin py-stack-md bg-surface-container/30"><p class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-unit">Prescription pour :</p>
+<p class="text-[20px] font-bold text-on-surface border-l-4 border-primary pl-stack-sm">M. Marc Rousseau</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-unit ml-stack-md">Né le 14/05/1981 (42 ans) • 75 kg</p></div>
+<!-- Prescription Body -->
+<div class="p-container-margin flex-1 flex flex-col">
+<div class="text-[40px] font-serif text-outline-variant mb-stack-md leading-none select-none">Rx</div>
+<ul class="flex flex-col gap-stack-lg list-none pl-0"><li class="flex flex-col gap-unit">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<h6 class="font-title-md text-title-md text-on-surface font-bold uppercase">AMOXICILLINE 500mg</h6>
+</div>
+<div class="ml-stack-lg">
+<p class="font-body-md text-body-md text-on-surface-variant">1 comprimé, Matin et Soir</p>
+<p class="font-body-sm text-body-sm text-secondary italic">À prendre au cours du repas.</p>
+<div class="mt-stack-sm flex items-center gap-unit">
+<span class="material-symbols-outlined text-outline text-[14px]">schedule</span>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Durée: 6 jours</span>
+</div>
+</div>
+</li>
+<li class="flex flex-col gap-unit">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<h6 class="font-title-md text-title-md text-on-surface font-bold uppercase">PARACÉTAMOL 1000mg</h6>
+</div>
+<div class="ml-stack-lg">
+<p class="font-body-md text-body-md text-on-surface-variant">1 comprimé en cas de douleur. Maximum 3 par jour.</p>
+<div class="mt-stack-sm flex items-center gap-unit">
+<span class="material-symbols-outlined text-outline text-[14px]">inventory_2</span>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">QSP 1 boîte</span>
+</div>
+</div>
+</li></ul>
+</div>
+<!-- Document Footer (Signature & QR) -->
+<div class="mt-auto p-container-margin border-t border-outline-variant flex justify-between items-end bg-surface-container-lowest rounded-b-DEFAULT"><div class="flex flex-col items-center gap-unit">
+<div class="p-unit bg-white border border-outline-variant rounded-DEFAULT">
+<img alt="QR Code d'authenticité" class="w-16 h-16 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcLNDVskeeaxKvQN0uYc4G5mSJzJ19JPi5Fw8IpXTSOYEwdptSsAY2_NUVpfDfzHAA4Q8CxXsyFk7b90DLEQXsqy4v1dA1SCxaEK5qmEgesBnAKDImbw47-13RRwY7m4kKq5Blxi6Qp931nniIeGUP8FnH8ACrb0tCwq-_Si8YRIu_R6u6KGAwQQmNB0Nmt2u75huOirfQFGiRRWKFPwQvuOYrysXGvV075ctvcckOzwOtVV7PhVWk">
+</div>
+<span class="font-label-xs text-label-xs text-outline-variant uppercase tracking-tighter">Authentification e-Prescription</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-48 h-16 border-b border-outline-variant mb-stack-sm flex items-end justify-center pb-2"><span class="font-serif text-[24px] text-primary/40 italic transform -rotate-2 select-none">A. Dupont</span></div>
+<span class="font-label-md text-label-md text-outline uppercase tracking-widest font-bold">Signature du médecin</span>
+</div></div>
+</div>
+<!-- Floating Action Bar at the bottom of right panel -->
+<div class="absolute bottom-container-margin right-container-margin left-container-margin flex justify-end">
+<button class="bg-primary text-on-primary font-headline-md text-headline-md px-stack-lg py-3 rounded-full shadow-lg hover:bg-primary-fixed-variant hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-stack-md z-20 active:scale-95">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+                    Envoyer l'ordonnance électronique
+                </button>
+</div>
+</section>
+</main>
+
+
+</body></html>

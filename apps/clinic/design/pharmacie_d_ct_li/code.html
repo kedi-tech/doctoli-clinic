@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Demandes de confirmation - Pharmacie</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c3c5d9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #737688; }
+    </style>
+<!-- Tailwind CSS with Custom Configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454748",
+                        "on-primary-fixed": "#001551",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f1f3ff",
+                        "on-secondary-container": "#626566",
+                        "inverse-primary": "#b6c4ff",
+                        "primary": "#0041c8",
+                        "primary-container": "#0055ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#5c5f60",
+                        "secondary-container": "#e1e3e4",
+                        "on-tertiary-fixed": "#3b0900",
+                        "on-primary-container": "#e3e6ff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-container-high": "#e1e8fd",
+                        "outline-variant": "#c3c5d9",
+                        "on-surface": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-tint": "#004dea",
+                        "inverse-surface": "#293040",
+                        "tertiary": "#972500",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e1e3e4",
+                        "surface-variant": "#dce2f7",
+                        "surface-dim": "#d3daef",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#872100",
+                        "outline": "#737688",
+                        "on-background": "#141b2b",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container": "#e9edff",
+                        "on-secondary-fixed": "#191c1d",
+                        "on-primary-fixed-variant": "#0039b3",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#c13301",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-tertiary-container": "#ffe1d9",
+                        "on-surface-variant": "#434656",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-margin": "24px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "title-md": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-xs": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-xs": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant flex flex-col gap-stack-md p-gutter z-50">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold">
+                D
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DÔCTÔLI</h1>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Clinic Console</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+<span class="font-label-md text-label-md">Consultations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-md text-label-md">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-label-md text-label-md">Ordonnances</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-bold scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
+<span class="font-label-md text-label-md">Pharmacie</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</nav>
+<!-- User Profile Minimal -->
+<div class="mt-auto border-t border-outline-variant pt-4 flex items-center gap-3 px-2">
+<img class="w-8 h-8 rounded-full object-cover bg-surface-variant" data-alt="A small, professional headshot of a doctor with a subtle light background, evoking trust and medical expertise in a light mode SaaS context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1op-IIpZ7raxAdZFrpSCr65SPe4kdNbHOs7mWau3NEnjQciiIc5FZvmQUuag_53Qhwl6Ida7Gt9KZpLLMg3zEh2pJZhG9U4r0CaVHyWOId92fMcqjSkv7i6cLXi14AdmNPVilmzl_Zx2v9faN00tx1wVvfeNsK6E-IzyS1sMsq95xRCAk0NZbn9jg8MnlDOuLExR9QBpsEcL77mM5NPkMB5qXTiuS6X-J3P4jIeTJ7jNr5ZpwgalS"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dr. Martin</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Généraliste</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-container-margin">
+<!-- Left Side / Breadcrumb placeholder -->
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md font-bold text-on-surface">DÔCTÔLI Clinic Console</span>
+</div>
+<!-- Right Side Actions -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-2 rounded-full hover:bg-surface-container-high hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high hover:text-primary transition-all duration-200 relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Nouvelle Consultation
+                </button>
+<button class="p-1 rounded-full hover:bg-surface-container-high transition-all duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<main class="flex-1 p-container-margin bg-background">
+<!-- Page Header -->
+<div class="mb-stack-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Demandes de confirmation</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gérez les demandes de vérification d'ordonnances envoyées par les pharmacies partenaires.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-md border border-outline-variant text-secondary font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                        Filtrer
+                    </button>
+</div>
+</div>
+<!-- List of Verification Requests -->
+<div class="flex flex-col gap-stack-md">
+<!-- Request Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex gap-6 items-center shadow-sm hover:shadow-md transition-shadow duration-200 group">
+<!-- Thumbnail -->
+<div class="w-24 h-32 rounded-lg border border-outline-variant bg-surface-variant overflow-hidden shrink-0 flex items-center justify-center relative group-hover:border-primary transition-colors cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A high-resolution, cropped image of a medical prescription paper resting on a bright white clinical desk. The lighting is bright and clean, typical of a modern medical UI. Soft shadows give depth to the crisp white paper, which features subtle, illegible handwritten medical notes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP3wkTDZ8iWAQ1V9nkQ9lKB8A_Qrr0C2f2TSfuLJvYnE28ToX2iygsfOB3y4tq7FF2mO913mAgqlOjzQEM_M9GeTEfC73dV7p_GfpnovkOvZhEpwJR6peZhuYe1eFwk5oghEjQhofhdmmPNLKK_MRYBIuP5f2nz_ACCe8CCsj01FHiSWLS1K5GQw0D3g_gWjhEybdOkQOYq6kpNOIjcVGpLcIG3kDkEwTanrNMO_BMui1vBhDu0H6z"/>
+<div class="absolute inset-0 bg-on-surface/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<!-- Details -->
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                                Il y a 10 min
+                            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs font-bold border border-outline-variant/30">
+                                En attente de confirmation
+                            </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Ordonnance #ORD-8829</h3>
+<p class="font-body-md text-body-md text-secondary">Patient: <span class="font-bold text-on-surface">Jean Dupont</span></p>
+<div class="mt-2 flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">local_pharmacy</span>
+<span class="font-label-md text-label-md">Pharmacie Centrale</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+<span class="font-label-md text-label-md">Clinique des Alpes</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-2 shrink-0">
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary-fixed-variant transition-colors w-full">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            Confirmer l'ordonnance
+                        </button>
+<button class="bg-surface-container-lowest border border-outline text-secondary px-5 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container hover:text-on-surface transition-colors w-full">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                            Rejeter
+                        </button>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex gap-6 items-center shadow-sm hover:shadow-md transition-shadow duration-200 group">
+<div class="w-24 h-32 rounded-lg border border-outline-variant bg-surface-variant overflow-hidden shrink-0 flex items-center justify-center relative group-hover:border-primary transition-colors cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist macro shot of a digital prescription on a tablet screen, lying flat on a sterile white surface. The UI is in light mode, emitting a soft blueish glow. The image communicates modern digital healthcare and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrtlmiCVROq8Za-k3PrUSljc0CNK4iIb9-zoZ4p4d6b0m3Oi5h4R9LWkTIIgXqnMKpzYkgKbJqVFMC67KeLbxaQZ1MWb7VarV4ghqGmFJbmMEmfyJ399s3RWwBp8vdthTnFQEs--E5ard_PDWe2vL88HwmtQLnzjk6wlyXzn54AB9tAhhK3xbSeyaOw_PJNC12AaQnHq_oFBsmelxn3lgW9WaoiVWDWNDxT81lF6fIhaxFgDOvaGYz"/>
+<div class="absolute inset-0 bg-on-surface/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                                Il y a 45 min
+                            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs font-bold border border-outline-variant/30">
+                                En attente de confirmation
+                            </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Ordonnance #ORD-8830</h3>
+<p class="font-body-md text-body-md text-secondary">Patient: <span class="font-bold text-on-surface">Marie Dubois</span></p>
+<div class="mt-2 flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">local_pharmacy</span>
+<span class="font-label-md text-label-md">Pharmacie du Marché</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+<span class="font-label-md text-label-md">Clinique des Alpes</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 shrink-0">
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary-fixed-variant transition-colors w-full">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            Confirmer l'ordonnance
+                        </button>
+<button class="bg-surface-container-lowest border border-outline text-secondary px-5 py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container hover:text-on-surface transition-colors w-full">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                            Rejeter
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

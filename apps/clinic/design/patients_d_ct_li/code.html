@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Gestion des Patients</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#454748",
+                    "on-primary-fixed": "#001551",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f1f3ff",
+                    "on-secondary-container": "#626566",
+                    "inverse-primary": "#b6c4ff",
+                    "primary": "#0041c8",
+                    "primary-container": "#0055ff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "surface": "#f9f9ff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#5c5f60",
+                    "secondary-container": "#e1e3e4",
+                    "on-tertiary-fixed": "#3b0900",
+                    "on-primary-container": "#e3e6ff",
+                    "tertiary-fixed": "#ffdbd1",
+                    "surface-container-high": "#e1e8fd",
+                    "outline-variant": "#c3c5d9",
+                    "on-surface": "#141b2b",
+                    "inverse-on-surface": "#edf0ff",
+                    "surface-tint": "#004dea",
+                    "inverse-surface": "#293040",
+                    "tertiary": "#972500",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#e1e3e4",
+                    "surface-variant": "#dce2f7",
+                    "surface-dim": "#d3daef",
+                    "on-error-container": "#93000a",
+                    "background": "#f9f9ff",
+                    "on-tertiary-fixed-variant": "#872100",
+                    "outline": "#737688",
+                    "on-background": "#141b2b",
+                    "surface-container-highest": "#dce2f7",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#dce1ff",
+                    "surface-container": "#e9edff",
+                    "on-secondary-fixed": "#191c1d",
+                    "on-primary-fixed-variant": "#0039b3",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-container": "#c13301",
+                    "tertiary-fixed-dim": "#ffb5a0",
+                    "secondary-fixed-dim": "#c5c7c8",
+                    "on-tertiary-container": "#ffe1d9",
+                    "on-surface-variant": "#434656",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "unit": "4px",
+                    "container-margin": "24px",
+                    "stack-lg": "24px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "stack-xs": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-xs": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-xs": ["11px", {"lineHeight": "14px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Base styles to ensure proper rendering */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        /* Custom scrollbar for high-end feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant');
+            border-radius: theme('borderRadius.full');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background flex flex-col md:flex-row">
+<!-- 
+      Component: SideNavBar 
+      Type: nav_drawer
+      Logic: Fixed left, 240px wide. Active tab is "Patients".
+    -->
+<nav class="hidden md:flex bg-surface-container-lowest fixed left-0 top-0 h-full w-[240px] border-r border-outline-variant flex-col gap-stack-md p-gutter z-50">
+<!-- Brand Header -->
+<div class="flex items-center gap-stack-sm px-2 py-4">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DÔCTÔLI</h1>
+<p class="font-label-xs text-label-xs text-secondary">Clinic Console</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-1 mt-4">
+<!-- Inactive Tab 0 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<!-- Inactive Tab 1 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-md text-label-md">Consultations</span>
+</a>
+<!-- Active Tab 2 -->
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Patients</span>
+</a>
+<!-- Inactive Tab 3 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Ordonnances</span>
+</a>
+<!-- Inactive Tab 4 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">local_pharmacy</span>
+<span class="font-label-md text-label-md">Pharmacie</span>
+</a>
+<!-- Inactive Tab 5 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 scale-98 active:opacity-80 mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</div>
+<!-- Bottom User Info snippet -->
+<div class="mt-auto border-t border-outline-variant pt-4 flex items-center gap-3 px-2">
+<img alt="Photo de profil du Docteur" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A small circular profile picture of a professional medical doctor wearing a white coat, high quality, bright lighting, light mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPUEc66QbaljIV5vBNHhlMUZm-pGe04pAHg4jig0ZMCULOs8zNO4nJNiKeEc2a7NWLwBuaBLbJUAjkfa5AQi3UTu5Lj22vLzKJt7nYEINFTPo5KJsaKLMgVdJlIR3LVWJWD32ETYlxKnvpH5eIVIM46_rBM70QwKnT_QQlhH1S6ZqIboAn3WdnTf_WlK6GSZaxx4Voe3DMRwvdKFVRv8xaeyNk5lIcOiYXCGyiP0ZdDKQqmPfmuUR3"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dr. A. Dupont</span>
+<span class="font-label-xs text-label-xs text-secondary">Médecin Généraliste</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[240px] min-h-screen">
+<!-- 
+          Component: TopNavBar 
+          Logic: Docked top, full width minus sidebar.
+        -->
+<header class="bg-surface docked full-width top-0 sticky z-40 border-b border-outline-variant flex justify-between items-center h-16 px-container-margin">
+<!-- Left Side Context -->
+<div class="flex items-center gap-4">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Gestion des Patients</h2>
+</div>
+<!-- Right Side Actions -->
+<div class="flex items-center gap-4">
+<!-- Search Bar (on_left in JSON logic, but positioned right visually for balance here unless specified) -->
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">search</span>
+<input class="w-64 h-9 pl-9 pr-3 rounded-md border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Rechercher un patient..." type="text"/>
+</div>
+<!-- Icon Actions -->
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Primary Action -->
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Nouveau Patient
+                </button>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-container-margin overflow-y-auto">
+<!-- High-end Layout: Split View / Bento Grid approach -->
+<div class="flex flex-col xl:flex-row gap-gutter h-[calc(100vh-140px)]">
+<!-- Left Pane: Patient List Table (Primary Focus) -->
+<section class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden shadow-sm">
+<!-- Table Header Controls -->
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-title-md text-title-md text-on-surface">Liste Complète</h3>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded-md text-secondary font-label-md text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                                Filtrer
+                            </button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded-md text-secondary font-label-md text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">sort</span>
+                                Trier
+                            </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container text-secondary font-label-xs text-label-xs uppercase tracking-wider">
+<tr>
+<th class="py-3 px-4 font-medium border-b border-outline-variant">Patient</th>
+<th class="py-3 px-4 font-medium border-b border-outline-variant">Âge</th>
+<th class="py-3 px-4 font-medium border-b border-outline-variant">Dernière Consultation</th>
+<th class="py-3 px-4 font-medium border-b border-outline-variant text-right">Total Cons.</th>
+<th class="py-3 px-4 font-medium border-b border-outline-variant">Statut</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant">
+<!-- Row 1 (Active/Selected state mock) -->
+<tr class="bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<td class="py-3 px-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">
+                                            MR
+                                        </div>
+<div>
+<div class="font-semibold text-primary">Marie Rousseau</div>
+<div class="text-secondary font-label-xs text-label-xs">ID: P-4029</div>
+</div>
+</td>
+<td class="py-3 px-4 font-mono">42 ans</td>
+<td class="py-3 px-4 font-mono">12 Oct 2023</td>
+<td class="py-3 px-4 font-mono text-right">14</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Suivi régulier
+                                        </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="cursor-pointer hover:bg-surface-container transition-colors">
+<td class="py-3 px-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">
+                                            JL
+                                        </div>
+<div>
+<div class="font-medium">Jean Laurent</div>
+<div class="text-secondary font-label-xs text-label-xs">ID: P-5102</div>
+</div>
+</td>
+<td class="py-3 px-4 font-mono">67 ans</td>
+<td class="py-3 px-4 font-mono">03 Nov 2023</td>
+<td class="py-3 px-4 font-mono text-right">32</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Prioritaire
+                                        </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="cursor-pointer hover:bg-surface-container transition-colors">
+<td class="py-3 px-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">
+                                            SB
+                                        </div>
+<div>
+<div class="font-medium">Sophie Bernard</div>
+<div class="text-secondary font-label-xs text-label-xs">ID: P-6211</div>
+</div>
+</td>
+<td class="py-3 px-4 font-mono">29 ans</td>
+<td class="py-3 px-4 font-mono">28 Aoû 2023</td>
+<td class="py-3 px-4 font-mono text-right">4</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Stable
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Right Pane: Patient Profile Context (Selected: Marie Rousseau) -->
+<aside class="w-full xl:w-[400px] bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col shadow-sm overflow-hidden">
+<!-- Profile Header -->
+<div class="p-6 border-b border-outline-variant bg-surface-bright flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-display-lg text-display-lg mb-3 shadow-sm">
+                            MR
+                        </div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Marie Rousseau</h2>
+<p class="font-body-sm text-body-sm text-secondary mb-4">Née le 14 Fév 1981 (42 ans) • Groupe A+</p>
+<div class="flex gap-2 w-full">
+<button class="flex-1 bg-surface border border-outline-variant text-on-surface py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+                                Dossier Complet
+                            </button>
+<button class="flex-1 bg-primary text-on-primary py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors">
+                                Consulter
+                            </button>
+</div>
+</div>
+<!-- Profile Details Scrollable Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<!-- Mini section: Info Critiques -->
+<div>
+<h4 class="font-label-xs text-label-xs text-secondary uppercase tracking-wider mb-2">Informations Médicales</h4>
+<div class="bg-error-container/20 border border-error-container rounded-lg p-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-sm mt-0.5">warning</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Allergies signalées</p>
+<p class="font-body-sm text-body-sm text-secondary">Pénicilline, Arachides</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini section: Historique Récent -->
+<div>
+<div class="flex justify-between items-end mb-3">
+<h4 class="font-label-xs text-label-xs text-secondary uppercase tracking-wider">Dernières Consultations</h4>
+<a class="font-label-xs text-label-xs text-primary hover:underline" href="#">Voir tout</a>
+</div>
+<div class="space-y-3">
+<!-- Cons Item -->
+<div class="flex gap-3 items-start border-l-2 border-primary pl-3 pb-3">
+<div class="flex-1">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-on-surface">Consultation de suivi</span>
+<span class="font-label-xs text-label-xs text-secondary font-mono">12 Oct 23</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1 line-clamp-2">Patient rapporte une légère fatigue. Tension artérielle normale (12/8). Renouvellement traitement.</p>
+</div>
+</div>
+<!-- Cons Item -->
+<div class="flex gap-3 items-start border-l-2 border-outline-variant pl-3">
+<div class="flex-1">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-on-surface">Urgence mineure</span>
+<span class="font-label-xs text-label-xs text-secondary font-mono">05 Sep 23</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1 line-clamp-1">Entorse cheville droite.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini section: Ordonnances Actives -->
+<div>
+<div class="flex justify-between items-end mb-3">
+<h4 class="font-label-xs text-label-xs text-secondary uppercase tracking-wider">Ordonnances Actives</h4>
+</div>
+<div class="bg-surface rounded-lg border border-outline-variant p-3">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">pill</span>
+<span class="font-label-md text-label-md text-on-surface">Levothyrox 50µg</span>
+</div>
+<span class="font-label-xs text-label-xs bg-surface-container-high px-2 py-0.5 rounded text-secondary">En cours</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">1 comprimé le matin. Jusqu'au 12 Jan 2024.</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

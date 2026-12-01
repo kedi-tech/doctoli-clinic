@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Connexion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454748",
+                        "on-primary-fixed": "#001551",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f1f3ff",
+                        "on-secondary-container": "#626566",
+                        "inverse-primary": "#b6c4ff",
+                        "primary": "#0041c8",
+                        "primary-container": "#0055ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#5c5f60",
+                        "secondary-container": "#e1e3e4",
+                        "on-tertiary-fixed": "#3b0900",
+                        "on-primary-container": "#e3e6ff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-container-high": "#e1e8fd",
+                        "outline-variant": "#c3c5d9",
+                        "on-surface": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-tint": "#004dea",
+                        "inverse-surface": "#293040",
+                        "tertiary": "#972500",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e1e3e4",
+                        "surface-variant": "#dce2f7",
+                        "surface-dim": "#d3daef",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#872100",
+                        "outline": "#737688",
+                        "on-background": "#141b2b",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container": "#e9edff",
+                        "on-secondary-fixed": "#191c1d",
+                        "on-primary-fixed-variant": "#0039b3",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#c13301",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-tertiary-container": "#ffe1d9",
+                        "on-surface-variant": "#434656",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-margin": "24px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-xs": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-xs": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen flex items-center justify-center relative overflow-hidden font-body-md text-on-surface">
+<!-- Background Gradient Effect -->
+<div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-surface-container-lowest via-surface-container-low to-inverse-primary/20 z-0"></div>
+<!-- Main Content Container -->
+<div class="relative z-10 w-full max-w-[420px] mx-container-margin">
+<!-- Center Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-container-margin flex flex-col gap-stack-lg">
+<!-- Brand & Icon -->
+<div class="flex flex-col items-center justify-center gap-stack-sm pt-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">DÔCTÔLI</h1>
+</div>
+<!-- Headers -->
+<div class="text-center flex flex-col gap-stack-xs">
+<h2 class="font-title-md text-title-md text-on-surface">Connexion Praticien</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Accédez à votre console de gestion clinique</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-stack-md w-full mt-2" onsubmit="event.preventDefault();">
+<!-- Phone Input Field -->
+<div class="flex flex-col gap-stack-xs w-full">
+<label class="font-label-md text-label-md text-on-surface" for="phone">Numéro de téléphone</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors text-[18px]">phone</span>
+<input class="w-full h-10 pl-10 pr-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline" id="phone" placeholder="+33 6 12 34 56 78" required="" type="tel"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-10 mt-2 flex items-center justify-center gap-2 bg-primary text-on-primary rounded-md font-label-md text-label-md transition-all hover:bg-primary-fixed-variant active:scale-[0.98] shadow-sm hover:shadow" type="submit">
+                    Recevoir le code OTP
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Link -->
+<div class="text-center pt-2 border-t border-outline-variant/30">
+<a class="font-label-md text-label-md text-primary hover:text-primary-fixed-variant transition-colors underline-offset-4 hover:underline" href="#">
+                    Besoin d'aide pour vous connecter ?
+                </a>
+</div>
+</div>
+</div>
+</body></html>

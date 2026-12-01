@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Consultation Détail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454748",
+                        "on-primary-fixed": "#001551",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f1f3ff",
+                        "on-secondary-container": "#626566",
+                        "inverse-primary": "#b6c4ff",
+                        "primary": "#0041c8",
+                        "primary-container": "#0055ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#5c5f60",
+                        "secondary-container": "#e1e3e4",
+                        "on-tertiary-fixed": "#3b0900",
+                        "on-primary-container": "#e3e6ff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-container-high": "#e1e8fd",
+                        "outline-variant": "#c3c5d9",
+                        "on-surface": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-tint": "#004dea",
+                        "inverse-surface": "#293040",
+                        "tertiary": "#972500",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e1e3e4",
+                        "surface-variant": "#dce2f7",
+                        "surface-dim": "#d3daef",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#872100",
+                        "outline": "#737688",
+                        "on-background": "#141b2b",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container": "#e9edff",
+                        "on-secondary-fixed": "#191c1d",
+                        "on-primary-fixed-variant": "#0039b3",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#c13301",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-tertiary-container": "#ffe1d9",
+                        "on-surface-variant": "#434656",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-margin": "24px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-xs": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-xs": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant flex flex-col gap-stack-md p-gutter z-50">
+<!-- Brand -->
+<div class="flex items-center gap-stack-sm px-unit py-stack-sm mb-stack-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container icon-fill">medical_services</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DÔCTÔLI</h1>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Clinic Console</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-unit flex-grow">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-secondary hover:bg-surface-container hover:bg-surface-container-high transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<!-- Active Tab: Consultations -->
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg bg-primary-container text-on-primary-container font-bold transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined icon-fill" data-icon="medical_services">medical_services</span>
+<span class="font-label-md text-label-md">Consultations</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-secondary hover:bg-surface-container hover:bg-surface-container-high transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Patients</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-secondary hover:bg-surface-container hover:bg-surface-container-high transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Ordonnances</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-secondary hover:bg-surface-container hover:bg-surface-container-high transition-colors duration-200 scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="local_pharmacy">local_pharmacy</span>
+<span class="font-label-md text-label-md">Pharmacie</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-secondary hover:bg-surface-container hover:bg-surface-container-high transition-colors duration-200 scale-98 active:opacity-80 mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface docked full-width top-0 sticky z-40 border-b border-outline-variant flex justify-between items-center h-16 px-container-margin">
+<div class="flex items-center gap-stack-md w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none transition-all" placeholder="Rechercher un patient..." type="text"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-stack-md w-1/3">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold hover:bg-primary hover:text-on-primary transition-all duration-200 cursor-pointer shadow-sm">
+                    Nouvelle Consultation
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden cursor-pointer border border-outline-variant">
+<img alt="Avatar Docteur" class="w-full h-full object-cover" data-alt="A professional headshot of a female doctor in a crisp white lab coat, standing in a brightly lit, modern clinic with a light-mode aesthetic. The lighting is soft and clinical, conveying precision, serenity, and trust. The background is a slightly blurred, pristine white medical setting with subtle hints of high-tech equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7MlECCEbZ7jyUOrU8tgEhbf60JLTI4flGZhL9RrlZuCno6mpFZDWbF1MS4aHospY1ohnc46nX5gVhKNpWcl0Hrq-PeyI8TilDBc2xdlVKkvWdo9hG-K2dMfRy0W6ZTj2xXtD1-3rhWd1CNiyhbAeq1dcz9uAEAAvMcIgILcEeTiYVZ3_FDRrIdfV2TF_2dTybx-3YzTVWC03JlENIhzi_0qpHNqrA16cYS4OoUeodsmduRjllBbrZ"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas: 3-Column Layout -->
+<main class="flex-1 p-container-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Patient Info -->
+<aside class="col-span-1 lg:col-span-3 flex flex-col gap-stack-md">
+<!-- Patient Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary-container shrink-0">
+<img alt="Sarah Durand" class="w-full h-full object-cover" data-alt="A professional, well-lit portrait of a 34-year-old female patient with a calm expression. She is in a bright, modern medical setting with a clean, light-mode aesthetic. The lighting is soft, emphasizing a sense of serenity and clinical precision. The background is a pristine, abstract white surface, reinforcing the high-performance medical theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0fVUpAzIFm3aLzjX8h2HpPGPmwpOeV1mwA2vMKW71f592yIiZD_oWw8xQt2bplcmhzpqiZKVDbhyHms--Oe_dbqeL_YL6WF61DKOxcdaztdVxWEz4GVVt_jg-c4CqAmCYeCkbvKCT0Q1lvLog6RBwwdDYL6cDcFc6g2DzqYI3QnH3qq1JIQwO4zAn1AQx2sqSWQccpd9_44Jmh2OitzuYFEQuPb_XvOFv4cXMRlDYB_XnZxoUUY4W"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Sarah Durand</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Âge: 34 ans • F</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-xs text-label-xs mt-unit">Allergie: Pénicilline</span>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant my-stack-md"></div>
+<!-- Symptoms -->
+<div class="mb-stack-md">
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm flex items-center gap-unit">
+<span class="material-symbols-outlined text-secondary text-lg">sick</span> Symptômes Actuels
+                        </h3>
+<ul class="flex flex-col gap-unit">
+<li class="flex items-start gap-unit font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-error text-base">warning</span> Fièvre (38.5°C) depuis 48h
+                            </li>
+<li class="flex items-start gap-unit font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-base">check_circle</span> Toux sèche persistante
+                            </li>
+<li class="flex items-start gap-unit font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-base">check_circle</span> Asthénie modérée
+                            </li>
+</ul>
+</div>
+<!-- Medical History -->
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm flex items-center gap-unit">
+<span class="material-symbols-outlined text-secondary text-lg">history</span> Historique Médical
+                        </h3>
+<div class="flex flex-col gap-stack-sm">
+<div class="bg-surface-container-low rounded-lg p-stack-sm border border-outline-variant border-opacity-50">
+<p class="font-label-md text-label-md font-bold text-on-surface">Asthme infantile</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Traité jusqu'en 2005. Aucun épisode récent.</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-stack-sm border border-outline-variant border-opacity-50">
+<p class="font-label-md text-label-md font-bold text-on-surface">Appendicectomie</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Chirurgie sans complication en 2018.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Column: Conversation Panel -->
+<section class="col-span-1 lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col h-[calc(100vh-8rem)] shadow-sm">
+<!-- Header -->
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low rounded-t-xl">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary">forum</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Consultation en cours</h2>
+</div>
+<span class="font-label-xs text-label-xs px-2 py-1 bg-surface-container-high text-on-surface-variant rounded-full border border-outline-variant">ID: C-8492</span>
+</div>
+<!-- Chat Timeline -->
+<div class="flex-1 overflow-y-auto p-stack-md flex flex-col gap-stack-md bg-surface">
+<!-- System Message -->
+<div class="flex justify-center w-full">
+<span class="font-label-xs text-label-xs text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">Aujourd'hui, 09:15 - Début de la consultation</span>
+</div>
+<!-- Patient Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<span class="font-label-xs text-label-xs text-on-surface-variant ml-1 mb-1">Sarah Durand (Patient)</span>
+<div class="bg-surface-container-highest text-on-surface rounded-2xl rounded-tl-sm p-stack-sm border border-outline-variant shadow-sm">
+<p class="font-body-md text-body-md">Bonjour Docteur. J'ai de la fièvre depuis deux jours et je tousse beaucoup. Le paracétamol ne fait pas beaucoup d'effet.</p>
+</div>
+<span class="font-label-xs text-label-xs text-outline mt-1 ml-1">09:16</span>
+</div>
+<!-- Doctor Message -->
+<div class="flex flex-col items-end max-w-[85%] self-end">
+<span class="font-label-xs text-label-xs text-on-surface-variant mr-1 mb-1">Vous (Dr.)</span>
+<div class="bg-primary-container text-on-primary-container rounded-2xl rounded-tr-sm p-stack-sm shadow-sm">
+<p class="font-body-md text-body-md">Bonjour Madame Durand. Avez-vous pris votre température ce matin ? Avez-vous d'autres douleurs, notamment au niveau des poumons ou de la gorge ?</p>
+</div>
+<span class="font-label-xs text-label-xs text-outline mt-1 mr-1">09:18</span>
+</div>
+<!-- Patient Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<span class="font-label-xs text-label-xs text-on-surface-variant ml-1 mb-1">Sarah Durand (Patient)</span>
+<div class="bg-surface-container-highest text-on-surface rounded-2xl rounded-tl-sm p-stack-sm border border-outline-variant shadow-sm">
+<p class="font-body-md text-body-md">Oui, j'avais 38.5°C à 8h. Ma gorge est un peu irritée, mais je n'ai pas mal aux poumons en respirant, c'est juste la toux qui fatigue.</p>
+</div>
+<span class="font-label-xs text-label-xs text-outline mt-1 ml-1">09:20</span>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-stack-md border-t border-outline-variant bg-surface-container-lowest rounded-b-xl">
+<div class="flex items-end gap-stack-sm">
+<div class="flex-1 bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none p-stack-sm font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="Saisissez vos notes ou répondez..." rows="2"></textarea>
+</div>
+<button class="h-10 w-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined icon-fill">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Actions -->
+<aside class="col-span-1 lg:col-span-3 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<h3 class="font-title-md text-title-md font-bold text-on-surface mb-stack-md border-b border-outline-variant pb-stack-sm flex items-center gap-unit">
+<span class="material-symbols-outlined text-primary">bolt</span> Actions du Médecin
+                    </h3>
+<div class="flex flex-col gap-stack-sm">
+<!-- Primary Action -->
+<button class="w-full flex items-center justify-center gap-stack-sm bg-primary text-on-primary py-3 px-4 rounded-lg font-label-md text-label-md font-bold hover:bg-on-primary-fixed-variant transition-colors shadow-sm active:scale-98">
+<span class="material-symbols-outlined">edit_document</span>
+                            Créer une ordonnance
+                        </button>
+<!-- Secondary Action -->
+<button class="w-full flex items-center justify-center gap-stack-sm bg-surface-container-highest text-on-surface py-3 px-4 rounded-lg font-label-md text-label-md font-bold border border-outline-variant hover:bg-surface-variant transition-colors active:scale-98">
+<span class="material-symbols-outlined">quickreply</span>
+                            Répondre
+                        </button>
+<!-- Destructive/Urgent Action -->
+<div class="mt-stack-md pt-stack-md border-t border-error-container">
+<button class="w-full flex items-center justify-center gap-stack-sm bg-error-container text-on-error-container py-3 px-4 rounded-lg font-label-md text-label-md font-bold hover:bg-error hover:text-on-error border border-error-container hover:border-error transition-all active:scale-98">
+<span class="material-symbols-outlined">emergency</span>
+                                Urgences - Transférer
+                            </button>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-2 text-center">Utiliser uniquement en cas d'urgence vitale.</p>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>
